@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SPAN 2102 — Examen de práctica para el final | Caps. 15–18</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#111;--bg:#fafaf8;--mid:#555;--rule:#ddd;--focus:#283593;--focus-bg:#f3f0ff;--card:#fff;--ok:#1b5e20;--ok-bg:#e8f5e9;--bad:#b71c1c;--bad-bg:#fdecea;--warn:#7a4f01;--warn-bg:#fff8e1;--font-base:18px}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;font-size:var(--font-base);line-height:1.8;color:var(--ink);background:var(--bg)}
+body.sz-lg{--font-base:21px}body.sz-xl{--font-base:25px}
+body.high-contrast{--ink:#fff;--bg:#000;--mid:#ccc;--rule:#888;--card:#111;--focus:#ffdd57;--focus-bg:#1a1500;--ok:#9be7a0;--ok-bg:#0c1f0d;--bad:#ff9a9a;--bad-bg:#260a0a;--warn:#ffdd57;--warn-bg:#1a1500}
+body.high-contrast .sec-header{background:#111!important;border-bottom:2px solid #888}
+body.high-contrast .exam-header{background:#111;border:1px solid #888}
+body.high-contrast .q-num,body.high-contrast .sec-nav a{color:#aac4ff}
+body.high-contrast .btn{background:#000;color:#ffdd57;border-color:#ffdd57}
+body.high-contrast .btn.primary{background:#ffdd57;color:#000}
+.skip-link{position:absolute;top:-100px;left:0;background:var(--focus);color:#fff;padding:12px 20px;font-weight:700;z-index:9999;text-decoration:none}
+.skip-link:focus{top:0}
+.a11y-bar{position:sticky;top:0;z-index:200;background:var(--card);border-bottom:2px solid var(--rule);padding:8px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.a11y-label{font-size:13px;font-weight:600;color:var(--mid);text-transform:uppercase;letter-spacing:.05em}
+.btn{border:2px solid #999;background:var(--card);color:var(--ink);padding:7px 14px;border-radius:6px;font-size:15px;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--focus)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.btn[aria-pressed="true"],.btn[aria-current="true"],.btn.primary{background:#1a237e;color:#fff;border-color:#1a237e}
+.score{margin-left:auto;font-weight:700}
+.page-wrap{max-width:860px;margin:0 auto;padding:24px 20px 60px}
+.exam-header{margin-bottom:22px;padding:22px;background:#1a237e;color:#fff;border-radius:12px}
+.exam-header h1{font-size:1.5em;line-height:1.3;margin-bottom:6px}
+.exam-header p{opacity:.9;font-size:.95em}
+.info-box{background:var(--focus-bg);border-left:4px solid var(--focus);border-radius:0 8px 8px 0;padding:12px 16px;margin:12px 0 18px;font-size:.95em}
+.info-box li{margin-left:22px}
+.tip{font-size:.92em}
+.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:.92em}
+.meta input{width:14em;margin-left:6px}
+#final-meta{font-weight:700;margin-bottom:6px}
+.sec-nav{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px 18px;margin-bottom:24px}
+.sec-nav h2{font-size:.9em;color:var(--mid);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.sec-nav ol{margin-left:26px;columns:2 300px;font-size:.92em}
+.sec-nav a{color:var(--focus);font-weight:600}
+.exam-section{margin-bottom:34px;border-radius:12px;overflow:hidden;border:1px solid var(--rule);background:var(--card)}
+.sec-header{padding:14px 20px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sec-header h2{font-size:1.05em;line-height:1.4}
+.sec-cap{font-size:.85em;opacity:.9;white-space:nowrap}
+.sec-body{padding:18px 20px}
+.instr{margin-bottom:12px}
+.bank{display:flex;flex-wrap:wrap;gap:8px 18px;border:2px solid var(--rule);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-weight:700;list-style:none}
+.item{border-top:1px solid var(--rule);padding:12px 0}
+.item:first-of-type{border-top:none}
+.q-num{font-weight:700;color:#283593;margin-right:6px}
+fieldset{border:none}
+legend{padding:0;margin-bottom:6px}
+.opt{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;cursor:pointer}
+.opt:hover{background:var(--focus-bg)}
+input[type=radio]{width:20px;height:20px;flex-shrink:0;accent-color:#283593}
+select,input[type=text]{font-family:inherit;font-size:1em;padding:4px 8px;border:2px solid #777;border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
+input[type=text]{width:11em}
+.para{line-height:2.4}
+.fb{margin-top:8px;padding:8px 12px;border-radius:6px;font-size:.93em;border-left:5px solid}
+.fb.ok{background:var(--ok-bg);border-color:var(--ok)}
+.fb.bad{background:var(--bad-bg);border-color:var(--bad)}
+.fb.warn{background:var(--warn-bg);border-color:var(--warn)}
+.fb strong.tag{display:block}
+.sec-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px;padding-top:12px;border-top:2px solid var(--rule)}
+.sec-score{font-weight:700}
+.accents{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.accents .btn{padding:3px 11px;font-size:1em}
+.final{border:2px solid #1a237e;border-radius:12px;padding:20px;background:var(--card)}
+.final h2{font-size:1.15em;margin-bottom:8px}
+.final table{border-collapse:collapse;margin:10px 0;width:100%;font-size:.93em}
+.final td,.final th{border:1px solid var(--rule);padding:5px 9px;text-align:left}
+.final .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media print{.a11y-bar,.sec-nav,.btn,.accents,.skip-link{display:none!important}.exam-section{break-inside:avoid}body{font-size:12pt}}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to the practice exam</a>
+<div id="live" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+<div class="a11y-bar" role="toolbar" aria-label="Display options">
+  <span class="a11y-label">Text size:</span>
+  <button type="button" class="btn sz-btn" id="sz-nm" aria-current="true" aria-label="Normal text size">A</button>
+  <button type="button" class="btn sz-btn" id="sz-lg" aria-label="Large text">A+</button>
+  <button type="button" class="btn sz-btn" id="sz-xl" aria-label="Extra large text">A++</button>
+  <button type="button" class="btn" id="hc-btn" aria-pressed="false">◑ High contrast</button>
+  <span class="score" id="top-score">Score: not checked yet</span>
+</div>
+<main id="main-content" tabindex="-1">
+<div class="page-wrap">
+<header class="exam-header">
+  <h1>SPAN 2102 — Examen de práctica para el final</h1>
+  <p>Capítulos 15–18 · Fall 2026 · 14 secciones · 79 preguntas</p>
+  <div class="meta">
+    <label>Nombre <input type="text" id="f-nombre" autocomplete="name"></label>
+    <label>Sección <input type="text" id="f-seccion"></label>
+  </div>
+</header>
+<div class="info-box" role="note">
+  <p><strong>How this practice exam works</strong></p>
+  <ul>
+    <li>Each section starts with a <strong>Remember</strong> box. Read it before you answer.</li>
+    <li>Answer the section, then press <strong>Check this section</strong> to see the correct answers and a short explanation for each one.</li>
+    <li>In written answers, spelling and accent marks count, just like on the final.</li>
+    <li>When you finish, type your name and section at the top and press <strong>Print or save as PDF</strong>. Submit the PDF the way your instructor asks (for example, on Moodle). We will review it together in class.</li>
+  </ul>
+</div>
+<nav class="sec-nav" aria-labelledby="nav-h">
+  <h2 id="nav-h">Jump to section</h2>
+  <ol id="nav-list"></ol>
+</nav>
+<form id="exam" novalidate aria-label="SPAN 2102 practice final exam"></form>
+<section class="final" aria-labelledby="final-h">
+  <h2 id="final-h">Your results</h2>
+  <p id="final-meta"></p>
+  <p id="final-msg">Press the button to check every section at once.</p>
+  <div id="final-table"></div>
+  <div class="row">
+    <button type="button" class="btn primary" id="check-all">Check all sections</button>
+    <button type="button" class="btn" id="reset">Start over</button>
+    <button type="button" class="btn" id="print">Print or save as PDF</button>
+  </div>
+</section>
+</div>
+</main>
+<script>
+const C15='#1b5e20',C16='#4a148c',C17='#1a3a6b',C18='#bf360c';
+const VT='Read the whole sentence first. The article and the adjectives around the blank (el, la, un, una, -o, -a, -s) tell you if the word is masculine, feminine, singular or plural, and whether you need a noun or a verb.';
+const SECTIONS=[
+{cap:15,color:C15,title:'Vocabulario: El medio ambiente y el carro',type:'bank',
+ instr:'Complete each sentence with a word from the list. Do not repeat or change any words. Not all words will be used.',tip:VT,
+ bank:['bosque','conservar','desperdiciar','energía','escasez','gasolina','licencia','llanta'],
+ items:[
+ {q:'No debemos ___ el agua; es un recurso muy valioso.',a:'desperdiciar',exp:'Desperdiciar = to waste. After debemos you need an infinitive.'},
+ {q:'Los paneles solares producen ___ limpia.',a:'energía',exp:'La energía is energy. Limpia is feminine singular, like energía.'},
+ {q:'Camila paró en la estación de servicio porque el carro casi no tenía ___.',a:'gasolina',exp:'La gasolina is what you buy at la estación de servicio (the gas station).'},
+ {q:'Para manejar legalmente, necesitas una ___ de manejar.',a:'licencia',exp:'La licencia de manejar is the driver license.'},
+ {q:'Muchos animales viven en el ___, entre los árboles.',a:'bosque',exp:'El bosque is the forest.'},
+ {q:'Es importante ___ los recursos naturales para el futuro.',a:'conservar',exp:'Conservar = to save, to conserve. It is the opposite of desperdiciar.'}]},
+{cap:15,color:C15,title:'Gramática: Los usos del participio pasado',type:'typed',
+ instr:'Complete each sentence with the correct form of the past participle of the verb in parentheses.',
+ tip:'Form: -ar → -ado; -er, -ir → -ido. Irregular: abierto, cubierto, descubierto, dicho, escrito, hecho, muerto, puesto, resuelto, roto, visto, vuelto. Two uses: (1) With haber in the perfect tenses, the participle NEVER changes; it always ends in -o (ha reciclado, han escrito). (2) As an adjective, with estar or next to a noun, it agrees in gender and number with the noun (la puerta está abierta, los ríos contaminados).',
+ items:[
+ {q:'Las ventanas del carro están ___ (abrir).',a:['abiertas'],exp:'With estar the participle is an adjective, so it agrees with las ventanas (feminine plural): abiertas. Abrir is irregular.'},
+ {q:'Camila ya ha ___ (abrir) las ventanas.',a:['abierto'],exp:'With haber the participle never changes, even if the object is feminine plural: ha abierto.'},
+ {q:'El río de su pueblo está ___ (contaminar).',a:['contaminado'],exp:'Adjective with estar: it agrees with el río (masculine singular): contaminado.'},
+ {q:'Hay dos llantas ___ (romper) en el garaje.',a:['rotas'],exp:'Next to a noun the participle is an adjective: llantas is feminine plural, so rotas. Romper is irregular.'},
+ {q:'Los estudiantes han ___ (escribir) una carta sobre el reciclaje.',a:['escrito'],exp:'With haber the participle always ends in -o: han escrito. Escribir is irregular.'},
+ {q:'En invierno, las montañas están ___ (cubrir) de nieve.',a:['cubiertas'],exp:'Adjective with estar: it agrees with las montañas (feminine plural): cubiertas. Cubrir is irregular.'}]},
+{cap:15,color:C15,title:'Gramática: Participios irregulares',type:'typed',
+ instr:'Complete each sentence with the past participle of the verb in parentheses. All of these verbs are irregular.',
+ tip:'Memorize the twelve irregular participles. Two end in -cho: decir → dicho, hacer → hecho. Ten end in -to: abrir → abierto, cubrir → cubierto, descubrir → descubierto, escribir → escrito, morir → muerto, poner → puesto, resolver → resuelto, romper → roto, ver → visto, volver → vuelto. Verbs built on these follow the same pattern: devolver → devuelto, describir → descrito. Everything else is regular: -ado, -ido.',
+ items:[
+ {q:'¿Ya has ___ (hacer) la tarea de español?',a:['hecho'],exp:'Hacer → hecho. It is one of the two that end in -cho.'},
+ {q:'El gobierno no ha ___ (decir) nada sobre la contaminación.',a:['dicho'],exp:'Decir → dicho. It is one of the two that end in -cho.'},
+ {q:'Camila ha ___ (poner) las botellas en el reciclaje.',a:['puesto'],exp:'Poner → puesto.'},
+ {q:'Sus padres todavía no han ___ (volver) de su viaje.',a:['vuelto'],exp:'Volver → vuelto. Devolver works the same way: devuelto.'},
+ {q:'Muchos peces han ___ (morir) en el río.',a:['muerto'],exp:'Morir → muerto.'},
+ {q:'Los científicos han ___ (descubrir) una nueva especie de pájaro.',a:['descubierto'],exp:'Descubrir → descubierto, like cubrir → cubierto.'},
+ {q:'Nunca he ___ (ver) una ballena.',a:['visto'],exp:'Ver → visto.'},
+ {q:'La ciudad todavía no ha ___ (resolver) el problema de la basura.',a:['resuelto'],exp:'Resolver → resuelto.'}]},
+{cap:15,color:C15,title:'Gramática: Presente perfecto y pluscuamperfecto',type:'mc',
+ instr:'Indicate the correct answer.',
+ tip:'All three tenses use haber + past participle (-ado, -ido). Present perfect indicative: he, has, ha, hemos, han (what has happened). Present perfect subjunctive: haya, hayas, haya, hayamos, hayan (after emotion, doubt or opinion + que). Pluperfect: había, habías, había, habíamos, habían (what had already happened before another past action). Irregular participles: hecho, dicho, visto, escrito, puesto, vuelto, roto, abierto, resuelto.',
+ items:[
+ {q:'Este semestre Camila ___ mucho sobre el medio ambiente.',opts:['ha aprendido','haya aprendido','había aprendido'],a:'ha aprendido',exp:'Este semestre is a period that is still going on, and there is no trigger for the subjunctive: present perfect indicative.'},
+ {q:'Me alegro de que la ciudad ___ más árboles en el parque.',opts:['ha plantado','haya plantado','había plantado'],a:'haya plantado',exp:'Me alegro de que expresses emotion, so the verb after que is subjunctive: haya plantado.'},
+ {q:'Cuando llegamos a la playa, los voluntarios ya ___ toda la basura.',opts:['han recogido','hayan recogido','habían recogido'],a:'habían recogido',exp:'Two past actions: they picked up the trash before we arrived. The earlier one is in the pluperfect: habían recogido.'},
+ {q:'Es increíble que nadie ___ el problema del agua todavía.',opts:['ha resuelto','haya resuelto','había resuelto'],a:'haya resuelto',exp:'Es increíble que is an opinion or emotion, so use the subjunctive: haya resuelto. Resuelto is an irregular participle.'},
+ {q:'¿Alguna vez ___ un oso en el bosque?',opts:['has visto','hayas visto','habías visto'],a:'has visto',exp:'¿Alguna vez...? asks about experience up to now: present perfect indicative. Visto is an irregular participle.'}]},
+{cap:16,color:C16,title:'Vocabulario: Las relaciones y las etapas de la vida',type:'bank',
+ instr:'Complete the sentences by choosing the correct word from the list. Do not repeat or change any words. Not all words will be used.',tip:VT,
+ bank:['adolescencia','boda','cita','enamoraron','nacimiento','pareja','soltero','vejez'],
+ items:[
+ {q:'El hermano de Camila no está casado ni tiene novia; es ___.',a:'soltero',exp:'Soltero = single, not married.'},
+ {q:'Sus abuelos se ___ cuando eran estudiantes y todavía están juntos.',a:'enamoraron',exp:'Enamorarse = to fall in love. After se you need a verb: se enamoraron.'},
+ {q:'La ___ de su prima fue en una iglesia, con doscientos invitados.',a:'boda',exp:'La boda is the wedding ceremony.'},
+ {q:'Toda la familia celebró el ___ de su sobrina en el hospital.',a:'nacimiento',exp:'El nacimiento is the birth. El tells you the noun is masculine.'},
+ {q:'La ___ es la etapa de la vida entre la niñez y la juventud.',a:'adolescencia',exp:'The stages of life in order: la infancia, la niñez, la adolescencia, la juventud, la madurez, la vejez.'},
+ {q:'Camila tiene una ___ el sábado con un chico de su clase: van a ir al cine.',a:'cita',exp:'Una cita is a date.'}]},
+{cap:16,color:C16,title:'Gramática: Antecedentes indefinidos o inexistentes',type:'typed',
+ instr:'Complete the sentences with the correct form of the present indicative or present subjunctive of the verb in parentheses.',
+ tip:'Look at the person or thing before que. If it exists and the speaker knows it (tengo, conozco, hay): indicative. If it is unknown, wanted or does not exist (busco, necesito, quiero, no hay nadie, ¿hay alguien...?): subjunctive.',
+ items:[
+ {q:'Camila busca un apartamento que ___ (tener) dos baños.',a:['tenga'],exp:'She is looking for it and does not know if it exists: subjunctive. Tener: yo tengo → tenga.'},
+ {q:'Conoce a un mecánico que ___ (arreglar) carros eléctricos.',a:['arregla'],exp:'She knows this mechanic, so he exists: indicative.'},
+ {q:'No hay nadie en su clase que ___ (vivir) cerca del campus.',a:['viva'],exp:'No hay nadie: the person does not exist, so use the subjunctive: viva.'},
+ {q:'¿Hay alguien aquí que ___ (poder) ayudarme con la mudanza?',a:['pueda'],exp:'She is asking whether such a person exists: subjunctive. Poder: pueda.'},
+ {q:'Tiene una vecina que ___ (cocinar) muy bien.',a:['cocina'],exp:'She has this neighbor, so she exists: indicative.'}]},
+{cap:16,color:C16,title:'Gramática: Conjunciones de propósito y contingencia',type:'typed',
+ instr:'Complete the sentences with the present subjunctive of the verb in parentheses.',
+ tip:'These conjunctions are ALWAYS followed by the subjunctive: para que, a menos que, con tal (de) que, en caso de que, antes (de) que, sin que.',
+ items:[
+ {q:'Camila le manda su dirección a su mamá para que ___ (venir) a visitarla.',a:['venga'],exp:'Para que + subjunctive. Venir: yo vengo → venga.'},
+ {q:'Va a llevar una chaqueta en caso de que ___ (hacer) frío.',a:['haga'],exp:'En caso de que + subjunctive. Hacer: yo hago → haga.'},
+ {q:'No puede salir esta noche a menos que ___ (terminar) su informe.',a:['termine'],exp:'A menos que + subjunctive: termine.'},
+ {q:'Le va a prestar el carro a su hermano con tal de que él ___ (manejar) con cuidado.',a:['maneje'],exp:'Con tal de que + subjunctive: maneje.'},
+ {q:'Quiere llegar al apartamento antes de que sus compañeras ___ (salir).',a:['salgan'],exp:'Antes de que + subjunctive. Salir: yo salgo → salgan.'}]},
+{cap:17,color:C17,title:'Vocabulario: El trabajo y el dinero',type:'para',
+ instr:'Complete the paragraph with the correct words from the list. Do not repeat or alter words from the list. Not all words will be used.',tip:VT,
+ bank:['ahorrar','cajero automático','cuenta','efectivo','jefa','préstamo','presupuesto','renunciar'],
+ text:'Camila trabaja los fines de semana en una tienda de ropa. Su {1} es muy simpática y le enseña cómo atender a los clientes. Con su primer cheque, Camila abrió una {2} en el banco porque quiere {3} dinero para un viaje. Cada mes hace un {4} para saber cuánto puede gastar. Casi nunca paga en {5}; prefiere usar su tarjeta. Si algún día necesita más dinero para comprar un carro, va a pedir un {6}.',
+ items:[
+ {a:'jefa',exp:'La jefa is the boss. Simpática tells you it is a feminine person.'},
+ {a:'cuenta',exp:'Abrir una cuenta = to open an account at the bank.'},
+ {a:'ahorrar',exp:'Ahorrar = to save money. After quiere you need an infinitive.'},
+ {a:'presupuesto',exp:'Un presupuesto is a budget: a plan of how much you can spend.'},
+ {a:'efectivo',exp:'Pagar en efectivo = to pay in cash.'},
+ {a:'préstamo',exp:'Pedir un préstamo = to ask for a loan.'}]},
+{cap:17,color:C17,title:'Gramática: Conjunciones de tiempo',type:'mc',
+ instr:'Complete each sentence by selecting the most appropriate answer.',
+ tip:'After cuando, en cuanto, tan pronto como, hasta que and después de que: if the action has not happened yet (future): subjunctive. If it is a habit or already happened (past): indicative. Antes de and después de without que, with no change of subject: infinitive.',
+ items:[
+ {q:'Camila va a llamar a su mamá cuando ___ del trabajo.',opts:['sale','salga','salir'],a:'salga',exp:'Va a llamar: the action is in the future and has not happened yet, so cuando + subjunctive: salga.'},
+ {q:'Todos los días, en cuanto ___ a casa, se quita los zapatos.',opts:['llega','llegue','llegar'],a:'llega',exp:'Todos los días shows a habit, so use the indicative: llega.'},
+ {q:'No va a comprar el carro hasta que ___ suficiente dinero.',opts:['ahorra','ahorre','ahorrar'],a:'ahorre',exp:'The action is pending in the future: hasta que + subjunctive: ahorre.'},
+ {q:'Después de ___, quiere buscar un trabajo de tiempo completo.',opts:['se gradúe','se gradúa','graduarse'],a:'graduarse',exp:'Después de without que and with the same subject takes the infinitive: graduarse.'},
+ {q:'Ayer, tan pronto como ___ el cheque, lo depositó en el banco.',opts:['recibió','reciba','recibir'],a:'recibió',exp:'Ayer: the action already happened, so use the indicative (preterite): recibió.'}]},
+{cap:17,color:C17,title:'Gramática: El futuro',type:'typed',
+ instr:'Complete the sentences with the simple future tense of the verb in parentheses.',
+ tip:'Future = the whole infinitive + é, ás, á, emos, án (hablaré, comerás, vivirá). Irregular stems, same endings: tendr-, podr-, pondr-, saldr-, vendr-, har-, dir-, sabr-, querr-, habr-. All forms have an accent mark except nosotros.',
+ items:[
+ {q:'El año que viene, Camila ___ (vivir) con dos amigas.',a:['vivirá'],exp:'Regular: vivir + á = vivirá, with an accent mark.'},
+ {q:'Yo ___ (salir) de la universidad sin deudas.',a:['saldré'],exp:'Salir has the irregular stem saldr-: saldré.'},
+ {q:'Nosotros ___ (decir) la verdad en la entrevista.',a:['diremos'],exp:'Decir has the irregular stem dir-: diremos. The nosotros form has no accent mark.'},
+ {q:'¿Tú ___ (querer) trabajar en otra ciudad?',a:['querrás'],exp:'Querer has the irregular stem querr- (two r): querrás.'},
+ {q:'Sus padres le ___ (poner) dinero en la cuenta.',a:['pondrán'],exp:'Poner has the irregular stem pondr-: pondrán.'},
+ {q:'Mañana ___ (haber) una feria de trabajo en el campus.',a:['habrá'],exp:'The future of hay is habrá (there will be). It is always singular.'}]},
+{cap:18,color:C18,title:'Vocabulario: Las noticias y el gobierno',type:'bank',
+ instr:'Complete each sentence with a word from the list. Do not repeat or alter words from the list. Not all words will be used.',tip:VT,
+ bank:['desastre','ejército','enteró','ley','paz','reina','testigos','votar'],
+ items:[
+ {q:'Después de muchos años de guerra, los dos países firmaron la ___.',a:'paz',exp:'La paz (peace) is the opposite of la guerra (war). Firmar la paz = to sign a peace agreement.'},
+ {q:'Los ___ del accidente le contaron a la policía lo que vieron.',a:'testigos',exp:'Los testigos are the witnesses, the people who saw what happened.'},
+ {q:'El huracán fue un ___ natural terrible para la costa.',a:'desastre',exp:'Un desastre natural is a natural disaster.'},
+ {q:'En este país, los ciudadanos pueden ___ a los dieciocho años.',a:'votar',exp:'Votar = to vote. After pueden you need an infinitive.'},
+ {q:'Todos los ciudadanos tienen el deber de obedecer la ___.',a:'ley',exp:'Obedecer la ley = to obey the law.'},
+ {q:'Camila se ___ de la noticia por las redes sociales.',a:'enteró',exp:'Enterarse de = to find out about something: se enteró de la noticia.'}]},
+{cap:18,color:C18,title:'Gramática: El imperfecto de subjuntivo',type:'mc',
+ instr:'Indicate the correct verb to complete the sentence.',
+ tip:'The past subjunctive needs the ellos form of the preterite: take off -ron and add -ra, -ras, -ra, -ramos, -ran (hablaron → hablara; tuvieron → tuviera; fueron → fuera; leyeron → leyera). The nosotros form has an accent mark: habláramos. Use it when the main verb is in the past (quería que, pidió que, era importante que, dudaba que) or after para que in the past.',
+ items:[
+ {q:'Los padres de Camila querían que ella ___ medicina.',opts:['estudiaba','estudiara','estudie'],a:'estudiara',exp:'Querían que: the main verb is in the past and expresses a wish, so use the past subjunctive: estudiara.'},
+ {q:'El profesor nos pidió que ___ las noticias todos los días.',opts:['leíamos','leamos','leyéramos'],a:'leyéramos',exp:'Pidió que is in the past: past subjunctive. Leer: leyeron → leyéramos.'},
+ {q:'Era importante que los ciudadanos ___ sus derechos.',opts:['conocieran','conocían','conozcan'],a:'conocieran',exp:'Era importante que is in the past: past subjunctive. Conocieron → conocieran.'},
+ {q:'Camila dudaba que el gobierno ___ resolver el problema.',opts:['podía','pudiera','pueda'],a:'pudiera',exp:'Dudaba que is in the past and expresses doubt: past subjunctive. Pudieron → pudiera.'},
+ {q:'La reportera habló despacio para que todos la ___.',opts:['entendían','entiendan','entendieran'],a:'entendieran',exp:'Para que always takes the subjunctive. The main verb habló is in the past, so: entendieran.'}]},
+{cap:18,color:C18,title:'Gramática: El condicional',type:'typed',
+ instr:'Complete the sentences with the appropriate form of the conditional of the verb in parentheses.',
+ tip:'Conditional = the whole infinitive + ía, ías, ía, íamos, ían (hablaría, comerías, viviríamos). It uses the same irregular stems as the future: tendr-, podr-, pondr-, saldr-, vendr-, har-, dir-, sabr-, querr-, habr-. Every form has an accent mark on the í.',
+ items:[
+ {q:'Con más tiempo libre, Camila ___ (viajar) por Sudamérica.',a:['viajaría'],exp:'Regular: viajar + ía = viajaría.'},
+ {q:'En tu lugar, yo ___ (decir) que no.',a:['diría'],exp:'Decir has the irregular stem dir-: diría.'},
+ {q:'Mis amigos y yo ___ (salir) más, pero tenemos que estudiar.',a:['saldríamos'],exp:'Salir has the irregular stem saldr-. Mis amigos y yo = nosotros: saldríamos.'},
+ {q:'¿Tú ___ (poder) prestarme tu carro mañana?',a:['podrías'],exp:'Poder has the irregular stem podr-: podrías. The conditional makes a polite request.'},
+ {q:'Sus padres ___ (querer) verla más seguido.',a:['querrían'],exp:'Querer has the irregular stem querr- (two r): querrían.'}]},
+{cap:18,color:C18,title:'Gramática: Cláusulas con si',type:'mc',
+ instr:'Complete each sentence by selecting the most appropriate answer.',
+ tip:'Contrary to fact or unlikely: si + past subjunctive, + conditional (Si tuviera dinero, viajaría). Possible or real: si + present indicative, + present or future (Si tengo tiempo, voy). Never use the conditional or the present subjunctive right after si. Ojalá (que) + past subjunctive expresses a wish that is unlikely.',
+ items:[
+ {q:'Si Camila ___ rica, compraría una casa para sus padres.',opts:['era','fuera','sería'],a:'fuera',exp:'Compraría is conditional, so the si clause needs the past subjunctive: si fuera.'},
+ {q:'Si yo supiera cocinar, ___ a mis amigos a cenar.',opts:['invitara','invitaría','invito'],a:'invitaría',exp:'Si + past subjunctive (supiera) goes with the conditional in the other clause: invitaría.'},
+ {q:'Si mañana ___ buen tiempo, iremos al lago.',opts:['hace','hiciera','haría'],a:'hace',exp:'Iremos is future, so this is a real possibility: si + present indicative: hace.'},
+ {q:'Nosotros votaríamos por ella si se ___ como candidata.',opts:['presenta','presentaría','presentara'],a:'presentara',exp:'Votaríamos is conditional, so the si clause needs the past subjunctive: presentara. Never si + conditional.'},
+ {q:'¡Ojalá que ___ más trabajos para los jóvenes!',opts:['hay','habría','hubiera'],a:'hubiera',exp:'Ojalá que + past subjunctive for a wish that is not true now. Hubiera is the past subjunctive of haber (hay).'}]}
+];
+const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];
+const TOTAL=SECTIONS.reduce((n,s)=>n+s.items.length,0);
+const secScore=new Array(SECTIONS.length).fill(null);
+let lastInput=null;
+const $=id=>document.getElementById(id);
+function el(tag,attrs,kids){const e=document.createElement(tag);if(attrs)for(const k in attrs){if(k==='text')e.textContent=attrs[k];else if(k==='cls')e.className=attrs[k];else e.setAttribute(k,attrs[k]);}(kids||[]).forEach(c=>e.appendChild(typeof c==='string'?document.createTextNode(c):c));return e;}
+function mkSelect(id,bank,label){const s=el('select',{id:id,'aria-label':label});s.appendChild(el('option',{value:'',text:'— choose —'}));bank.forEach(w=>s.appendChild(el('option',{value:w,text:w})));return s;}
+function mkInput(id,label){const i=el('input',{type:'text',id:id,'aria-label':label,autocomplete:'off',autocapitalize:'off',spellcheck:'false',lang:'es'});i.addEventListener('focus',()=>{lastInput=i;});return i;}
+function withBlank(text,ctrl){const parts=text.split('___');const out=[parts[0],ctrl];if(parts[1])out.push(parts[1]);return out;}
+function build(){
+  const form=$('exam'),nav=$('nav-list');
+  SECTIONS.forEach((s,si)=>{
+    const sid='sec'+(si+1);
+    nav.appendChild(el('li',null,[el('a',{href:'#'+sid,text:s.title+' (Cap. '+s.cap+')'})]));
+    const sec=el('section',{cls:'exam-section',id:sid,'aria-labelledby':sid+'-h'});
+    sec.appendChild(el('div',{cls:'sec-header',style:'background:'+s.color},[el('h2',{id:sid+'-h',text:ROM[si]+'. '+s.title}),el('span',{cls:'sec-cap',text:'Capítulo '+s.cap+' · '+s.items.length+' items'})]));
+    const body=el('div',{cls:'sec-body'});
+    body.appendChild(el('p',{cls:'instr',text:s.instr}));
+    if(s.tip)body.appendChild(el('div',{cls:'info-box tip',role:'note'},[el('strong',{text:'Remember: '}),s.tip]));
+    if(s.bank){const ul=el('ul',{cls:'bank','aria-label':'Word list'});s.bank.forEach(w=>ul.appendChild(el('li',{text:w})));body.appendChild(ul);}
+    if(s.type==='typed'){
+      const bar=el('div',{cls:'accents',role:'group','aria-label':'Insert a Spanish character'},[el('span',{cls:'a11y-label',text:'Insert:'})]);
+      ['á','é','í','ó','ú','ñ'].forEach(ch=>{const b=el('button',{type:'button',cls:'btn','aria-label':'Insert '+ch,text:ch});b.addEventListener('click',()=>insertChar(ch,sid));bar.appendChild(b);});
+      body.appendChild(bar);
+    }
+    if(s.type==='para'){
+      const p=el('p',{cls:'para'});
+      s.text.split(/\{(\d+)\}/).forEach((chunk,k)=>{if(k%2===0)p.appendChild(document.createTextNode(chunk));else{p.appendChild(el('strong',{text:'('+chunk+') '}));p.appendChild(mkSelect(sid+'-i'+chunk,s.bank,'Blank '+chunk));}});
+      body.appendChild(p);
+      s.items.forEach((it,ii)=>{body.appendChild(el('div',{cls:'fb',id:sid+'-f'+(ii+1),hidden:''}));});
+    }else{
+      s.items.forEach((it,ii)=>{
+        const n=ii+1,iid=sid+'-i'+n,item=el('div',{cls:'item'});
+        if(s.type==='mc'){
+          const fs=el('fieldset',null,[el('legend',null,[el('span',{cls:'q-num',text:n+'.'}),it.q])]);
+          it.opts.forEach((o,oi)=>{fs.appendChild(el('label',{cls:'opt'},[el('input',{type:'radio',name:iid,value:o,id:iid+'-'+oi}),el('span',{text:o})]));});
+          item.appendChild(fs);
+        }else{
+          const ctrl=s.type==='bank'?mkSelect(iid,s.bank,'Answer for item '+n):mkInput(iid,'Answer for item '+n);
+          item.appendChild(el('p',null,[el('span',{cls:'q-num',text:n+'.'})].concat(withBlank(it.q,ctrl))));
+        }
+        item.appendChild(el('div',{cls:'fb',id:sid+'-f'+n,hidden:''}));
+        body.appendChild(item);
+      });
+    }
+    const btn=el('button',{type:'button',cls:'btn primary',text:'Check this section'});
+    btn.addEventListener('click',()=>{checkSection(si);announce(ROM[si]+': '+secScore[si]+' of '+s.items.length+' correct.');});
+    body.appendChild(el('div',{cls:'sec-foot'},[btn,el('span',{cls:'sec-score',id:sid+'-score',text:''})]));
+    sec.appendChild(body);form.appendChild(sec);
+  });
+}
+function insertChar(ch,sid){let i=lastInput;if(!i||!i.id.startsWith(sid+'-'))i=document.querySelector('#'+sid+' input[type=text]');const a=i.selectionStart??i.value.length,b=i.selectionEnd??i.value.length;i.value=i.value.slice(0,a)+ch+i.value.slice(b);i.focus();i.setSelectionRange(a+1,a+1);lastInput=i;}
+const norm=t=>t.trim().replace(/\s+/g,' ').replace(/[.!¡]+$/,'').replace(/^¡/,'').trim().toLowerCase();
+const bare=t=>norm(t).normalize('NFD').replace(/[̀-ͯ]/g,'');
+function getValue(s,sid,n){const iid=sid+'-i'+n;if(s.type==='mc'){const r=document.querySelector('input[name="'+iid+'"]:checked');return r?r.value:'';}return $(iid).value;}
+function checkSection(si){
+  const s=SECTIONS[si],sid='sec'+(si+1);let ok=0;
+  s.items.forEach((it,ii)=>{
+    const n=ii+1,val=getValue(s,sid,n),answers=Array.isArray(it.a)?it.a:[it.a],fb=$(sid+'-f'+n);
+    let state='bad',tag;
+    if(!val.trim()){tag='Not answered.';}
+    else if(answers.some(a=>norm(a)===norm(val))){state='ok';ok++;tag='✓ Correct.';}
+    else if(s.type==='typed'&&answers.some(a=>bare(a)===bare(val))){state='warn';tag='✗ Almost: check the accent mark.';}
+    else tag='✗ Incorrect.';
+    fb.className='fb '+state;fb.hidden=false;fb.textContent='';
+    const pre=s.type==='para'?'('+n+') ':'';
+    fb.appendChild(el('strong',{cls:'tag',text:pre+tag+(state==='ok'?'':' Correct answer: '+answers[0])}));
+    fb.appendChild(document.createTextNode(it.exp));
+  });
+  secScore[si]=ok;$(sid+'-score').textContent=ok+' / '+s.items.length+' correct';updateTotals();
+}
+function updateTotals(){
+  const done=secScore.filter(v=>v!==null).length,got=secScore.reduce((n,v)=>n+(v||0),0);
+  const outOf=SECTIONS.reduce((n,s,i)=>n+(secScore[i]!==null?s.items.length:0),0);
+  $('top-score').textContent=done?'Score: '+got+' / '+outOf+(done<SECTIONS.length?' ('+done+' of '+SECTIONS.length+' sections checked)':' ('+Math.round(got/TOTAL*100)+'%)'):'Score: not checked yet';
+  if(!done){$('final-table').textContent='';$('final-msg').textContent='Press the button to check every section at once.';return;}
+  const t=el('table',null,[el('tr',null,[el('th',{scope:'col',text:'Section'}),el('th',{scope:'col',text:'Chapter'}),el('th',{scope:'col',text:'Score'})])]);
+  SECTIONS.forEach((s,i)=>{t.appendChild(el('tr',null,[el('td',{text:ROM[i]+'. '+s.title}),el('td',{text:'Cap. '+s.cap}),el('td',{text:secScore[i]===null?'not checked':secScore[i]+' / '+s.items.length})]));});
+  $('final-table').textContent='';$('final-table').appendChild(t);
+  const weak=SECTIONS.map((s,i)=>({s,i})).filter(o=>secScore[o.i]!==null&&secScore[o.i]/o.s.items.length<0.7).map(o=>ROM[o.i]+'. '+o.s.title);
+  $('final-msg').textContent='You have '+got+' of '+outOf+' correct in the sections you checked.'+(weak.length?' Review these sections: '+weak.join('; ')+'.':done===SECTIONS.length?' Every section is at 70% or higher.':'');
+}
+function announce(m){$('live').textContent='';setTimeout(()=>{$('live').textContent=m;},50);}
+function setSize(s){document.body.classList.remove('sz-lg','sz-xl');if(s!=='nm')document.body.classList.add('sz-'+s);document.querySelectorAll('.sz-btn').forEach(b=>b.removeAttribute('aria-current'));$('sz-'+s).setAttribute('aria-current','true');announce({nm:'Normal',lg:'Large',xl:'Extra large'}[s]+' text.');}
+build();
+['nm','lg','xl'].forEach(s=>$('sz-'+s).addEventListener('click',()=>setSize(s)));
+$('hc-btn').addEventListener('click',()=>{const on=document.body.classList.toggle('high-contrast');$('hc-btn').setAttribute('aria-pressed',on);announce('High contrast '+(on?'on.':'off.'));});
+$('check-all').addEventListener('click',()=>{SECTIONS.forEach((s,i)=>checkSection(i));announce($('final-msg').textContent);$('final-h').scrollIntoView();});
+$('reset').addEventListener('click',()=>{$('exam').reset();$('final-meta').textContent='';secScore.fill(null);document.querySelectorAll('.fb').forEach(f=>{f.hidden=true;f.textContent='';});document.querySelectorAll('.sec-score').forEach(e=>{e.textContent='';});updateTotals();announce('All answers cleared.');window.scrollTo(0,0);});
+$('print').addEventListener('click',()=>{
+  let answered=0;SECTIONS.forEach((s,i)=>{s.items.forEach((it,k)=>{if(getValue(s,'sec'+(i+1),k+1).trim())answered++;});checkSection(i);});
+  $('final-meta').textContent='Name: '+($('f-nombre').value.trim()||'________')+' · Section: '+($('f-seccion').value.trim()||'____')+' · Date: '+new Date().toLocaleDateString('en-US')+' · Answered: '+answered+' of '+TOTAL;
+  window.print();});
+</script>
+</body>
+</html>
