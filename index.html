@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Examen de práctica para el final &middot; SPAN 2102</title>
+<title>Repaso para el examen final &middot; SPAN 2102</title>
 <style>
 :root{
   --ink:#14213D; --blue:#2A6F97; --blue-pale:#F2F8FB; --blue-line:#C9D6E0;
@@ -67,7 +67,7 @@ label.opt input:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
 .toolbar .status{font-size:13.5px;color:var(--muted);margin-left:auto;}
 .namebar{margin:0 0 22px;font-size:15px;}
 .namebar label{font-weight:600;margin-right:8px;}
-.daynav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:0 0 24px;}
+.daynav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 24px;}
 .daynav a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--blue-line);border-radius:8px;padding:12px 14px;background:#F7FAFC;}
 .daynav a:hover{background:var(--blue-pale);border-color:var(--blue);}
 .daynav .d{display:block;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--green);font-weight:700;}
@@ -86,13 +86,13 @@ label.opt input:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
 }
 </style>
 </head>
-<body data-page="practica-final-2102">
+<body data-page="repaso-final-2102">
 <div class="wrap">
 
 <header class="hero">
   <p class="meta">SPAN 2102 &middot; Fall 2026 &middot; Capítulos 15–18</p>
-  <h1>Examen de práctica para el final</h1>
-  <p class="hello">The same kinds of sections as the final exam, with different sentences. Each section starts with a <em>Remember</em> box: read it before you answer. You see the correct answers and the explanations only after you submit.</p>
+  <h1>Repaso para el examen final</h1>
+  <p class="hello">A review of the vocabulary and grammar we covered during the course. Answer everything first. You see the correct answers and the explanations only after you submit.</p>
 </header>
 
 <h2 class="sec">Índice</h2>
@@ -106,9 +106,13 @@ label.opt input:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
 </div>
 <p class="namebar"><label for="student-name">Nombre:</label><input class="f wide" id="student-name" data-k="nombre" style="max-width:320px" autocomplete="name"></p>
 
-<p class="box-gold"><strong>How this page works.</strong> Type or choose your answers straight on the page. Everything saves automatically <em>in this browser on this device</em>; it is not sent to your instructor and it is not stored online. When you have answered all the questions, press <strong>Entregar y ver las respuestas</strong> at the bottom. After you submit, your answers are locked and each one shows the correct answer with a short explanation. In written answers, spelling and accent marks count, just like on the final. When you finish, type your name, press <strong>Imprimir / Guardar en PDF</strong>, and submit the PDF the way your instructor asks (for example, on Moodle). We will review it together in class.</p>
+<p class="box-gold"><strong>How this page works.</strong> Type or choose your answers straight on the page. Everything saves automatically <em>in this browser on this device</em>; it is not sent to your instructor and it is not stored online. When you have answered all the questions, press <strong>Entregar y ver las respuestas</strong> at the bottom. After you submit, your answers are locked and each one shows the correct answer with a short explanation. In written answers, spelling and accent marks count.</p>
 
-<form id="exam" novalidate aria-label="Examen de práctica"></form>
+<p class="box-blue"><strong>About the final exam.</strong> This review covers the topics of the whole course. It does <strong>not</strong> follow the order of the final exam, and it does not show how each topic will be asked there. The final is worth <strong>100 points</strong> and includes multiple choice, fill-in-the-blank and verb conjugation questions. To prepare, also go back to the kinds of exercises you completed in <strong>Connect</strong> during the semester.</p>
+
+<p class="box-gold"><strong>To turn it in.</strong> When you finish, type your name, press <strong>Imprimir / Guardar en PDF</strong>, and submit the PDF the way your instructor asks (for example, on Moodle). We will review it together in class.</p>
+
+<form id="exam" novalidate aria-label="Repaso para el examen final"></form>
 
 <section class="submit" aria-labelledby="submit-h">
   <h3 id="submit-h">Entregar</h3>
@@ -121,26 +125,70 @@ label.opt input:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
 </section>
 
 <footer>
-  <p style="margin:0"><span class="pill">Para el examen final</span> Review the sections where you scored under 70%, then try the practice exam again.</p>
+  <p style="margin:0"><span class="pill">Para el examen final</span> Review the sections where you scored under 70%, and go back to the exercises you completed in Connect for those topics.</p>
 </footer>
 </div>
 <script>
-const C15='#1b5e20',C16='#4a148c',C17='#1a3a6b',C18='#bf360c';
-const VT='Read the whole sentence first. The article and the adjectives around the blank (el, la, un, una, -o, -a, -s) tell you if the word is masculine, feminine, singular or plural, and whether you need a noun or a verb.';
+const CG='#2A6F97',CV='#4F7A2E';
 const SECTIONS=[
-{cap:15,color:C15,title:'Vocabulario: El medio ambiente y el carro',type:'bank',
- instr:'Complete each sentence with a word from the list. Do not repeat or change any words. Not all words will be used.',tip:VT,
- bank:['bosque','conservar','desperdiciar','energía','escasez','gasolina','licencia','llanta'],
+{part:'Vocabulario',cap:18,title:'Las noticias y el gobierno',type:'mc',
+ instr:'Indicate the word that best completes each sentence.',
  items:[
- {q:'No debemos ___ el agua; es un recurso muy valioso.',a:'desperdiciar',exp:'Desperdiciar = to waste. After debemos you need an infinitive.'},
- {q:'Los paneles solares producen ___ limpia.',a:'energía',exp:'La energía is energy. Limpia is feminine singular, like energía.'},
- {q:'Camila paró en la estación de servicio porque el carro casi no tenía ___.',a:'gasolina',exp:'La gasolina is what you buy at la estación de servicio (the gas station).'},
- {q:'Para manejar legalmente, necesitas una ___ de manejar.',a:'licencia',exp:'La licencia de manejar is the driver license.'},
- {q:'Muchos animales viven en el ___, entre los árboles.',a:'bosque',exp:'El bosque is the forest.'},
- {q:'Es importante ___ los recursos naturales para el futuro.',a:'conservar',exp:'Conservar = to save, to conserve. It is the opposite of desperdiciar.'}]},
-{cap:15,color:C15,title:'Gramática: Los usos del participio pasado',type:'typed',
+ {q:'Después de muchos años de guerra, los dos países firmaron ___.',opts:['la huelga','la paz','la prensa','la dictadura'],a:'la paz',exp:'La paz (peace) is the opposite of la guerra (war). Firmar la paz = to sign a peace agreement.'},
+ {q:'Las personas que vieron el accidente y pueden contar lo que pasó son ___.',opts:['los reyes','los soldados','los testigos','los dictadores'],a:'los testigos',exp:'Los testigos are the witnesses.'},
+ {q:'Un huracán que destruye muchas casas es un ___ natural.',opts:['desastre','derecho','deber','ejército'],a:'desastre',exp:'Un desastre natural is a natural disaster.'},
+ {q:'En este país, los ciudadanos pueden ___ a los dieciocho años.',opts:['obedecer','durar','gobernar','votar'],a:'votar',exp:'Votar = to vote.'},
+ {q:'Todos los ciudadanos tienen el deber de obedecer ___.',opts:['la huelga','la ley','la guerra','la prensa'],a:'la ley',exp:'Obedecer la ley = to obey the law.'},
+ {q:'Camila se ___ de la noticia por las redes sociales.',opts:['votó','gobernó','enteró','obedeció'],a:'enteró',exp:'Enterarse de = to find out about something.'}]},
+{part:'Vocabulario',cap:16,title:'Las relaciones y las etapas de la vida',type:'mc',
+ instr:'Indicate the word that best completes each sentence.',
+ items:[
+ {q:'El hermano de Camila nunca se ha casado; es ___.',opts:['casado','soltero','viudo','divorciado'],a:'soltero',exp:'Soltero = single, never married. Viudo and divorciado describe someone who was married before.'},
+ {q:'Sus abuelos se ___ cuando eran estudiantes y todavía están juntos.',opts:['divorciaron','separaron','pelearon','enamoraron'],a:'enamoraron',exp:'Enamorarse = to fall in love.'},
+ {q:'La ceremonia en que dos personas se casan es ___.',opts:['la boda','la cita','la amistad','el noviazgo'],a:'la boda',exp:'La boda is the wedding ceremony. El noviazgo is the time of dating or engagement before it.'},
+ {q:'Toda la familia celebró el ___ de su sobrina en el hospital.',opts:['noviazgo','divorcio','nacimiento','matrimonio'],a:'nacimiento',exp:'El nacimiento is the birth.'},
+ {q:'La etapa de la vida entre la niñez y la juventud es ___.',opts:['la vejez','la adolescencia','la infancia','la madurez'],a:'la adolescencia',exp:'The stages of life in order: la infancia, la niñez, la adolescencia, la juventud, la madurez, la vejez.'},
+ {q:'Camila tiene una ___ el sábado con un chico de su clase: van a ir al cine.',opts:['boda','pareja','luna de miel','cita'],a:'cita',exp:'Una cita is a date.'}]},
+{part:'Vocabulario',cap:17,title:'El trabajo y el dinero',type:'mc',
+ instr:'Indicate the word that best completes each sentence.',
+ items:[
+ {q:'La persona que dirige el trabajo de los empleados es ___.',opts:['la aspirante','la jefa','la cajera','la obrera'],a:'la jefa',exp:'La jefa is the boss.'},
+ {q:'Camila abrió una ___ en el banco para guardar su dinero.',opts:['factura','empresa','solicitud','cuenta'],a:'cuenta',exp:'Abrir una cuenta = to open an account at the bank.'},
+ {q:'Quiere ___ dinero para un viaje, así que gasta muy poco.',opts:['ahorrar','gastar','cobrar','prestar'],a:'ahorrar',exp:'Ahorrar = to save money. It is the opposite of gastar.'},
+ {q:'Un plan de cuánto dinero se puede gastar cada mes es un ___.',opts:['préstamo','sueldo','presupuesto','cheque'],a:'presupuesto',exp:'Un presupuesto is a budget.'},
+ {q:'Casi nunca paga en ___; prefiere usar su tarjeta.',opts:['préstamo','efectivo','cajero','sueldo'],a:'efectivo',exp:'Pagar en efectivo = to pay in cash.'},
+ {q:'Si necesita más dinero para comprar un carro, va a pedir un ___ al banco.',opts:['currículum','puesto','sueldo','préstamo'],a:'préstamo',exp:'Pedir un préstamo = to ask for a loan.'}]},
+{part:'Vocabulario',cap:15,title:'El medio ambiente y el carro',type:'mc',
+ instr:'Indicate the word that best completes each sentence.',
+ items:[
+ {q:'No debemos ___ el agua; es un recurso muy valioso.',opts:['conservar','proteger','desperdiciar','ahorrar'],a:'desperdiciar',exp:'Desperdiciar = to waste. The other three are things we should do.'},
+ {q:'Los paneles solares producen ___ limpia.',opts:['energía','basura','gasolina','escasez'],a:'energía',exp:'La energía is energy.'},
+ {q:'El carro casi no tenía ___, así que Camila paró en la estación de servicio.',opts:['licencia','carretera','llanta','gasolina'],a:'gasolina',exp:'La gasolina is what you buy at la estación de servicio (the gas station).'},
+ {q:'Para manejar legalmente, usted necesita ___.',opts:['una llanta','una licencia','una autopista','una esquina'],a:'una licencia',exp:'La licencia de manejar is the driver license.'},
+ {q:'Muchos animales salvajes viven en ___, entre los árboles.',opts:['la fábrica','la carretera','el bosque','el semáforo'],a:'el bosque',exp:'El bosque is the forest.'},
+ {q:'Es importante ___ los recursos naturales para el futuro.',opts:['desperdiciar','contaminar','destruir','conservar'],a:'conservar',exp:'Conservar = to save, to conserve.'}]},
+{part:'Gramática',cap:17,title:'El futuro',type:'mc',
+ instr:'Indicate the form of the simple future that completes each sentence.',
+ tip:'Future = the whole infinitive + é, ás, á, emos, án (hablaré, comerás, vivirá). Irregular stems, same endings: tendr-, podr-, pondr-, saldr-, vendr-, har-, dir-, sabr-, querr-, habr-. All forms have an accent mark except nosotros.',
+ items:[
+ {q:'El año que viene, Camila ___ con dos amigas.',opts:['viviría','vivía','vivirá','viva'],a:'vivirá',exp:'Regular: vivir + á = vivirá. Viviría is the conditional.'},
+ {q:'Yo ___ de la universidad sin deudas.',opts:['saliré','saldré','saldría','salga'],a:'saldré',exp:'Salir has the irregular stem saldr-: saldré.'},
+ {q:'Nosotros ___ la verdad en la entrevista.',opts:['deciremos','diríamos','digamos','diremos'],a:'diremos',exp:'Decir has the irregular stem dir-: diremos.'},
+ {q:'¿Tú ___ trabajar en otra ciudad?',opts:['querrás','quererás','querrías','quieras'],a:'querrás',exp:'Querer has the irregular stem querr- (two r): querrás.'},
+ {q:'Sus padres le ___ dinero en la cuenta.',opts:['ponerán','pondrían','pondrán','pongan'],a:'pondrán',exp:'Poner has the irregular stem pondr-: pondrán.'},
+ {q:'Mañana ___ una feria de trabajo en el campus.',opts:['habrán','habrá','habría','haya'],a:'habrá',exp:'The future of hay is habrá (there will be). It is always singular.'}]},
+{part:'Gramática',cap:18,title:'El condicional',type:'mc',
+ instr:'Indicate the form of the conditional that completes each sentence.',
+ tip:'Conditional = the whole infinitive + ía, ías, ía, íamos, ían (hablaría, comerías, viviríamos). It uses the same irregular stems as the future: tendr-, podr-, pondr-, saldr-, vendr-, har-, dir-, sabr-, querr-, habr-. Every form has an accent mark on the í.',
+ items:[
+ {q:'Con más tiempo libre, Camila ___ por Sudamérica.',opts:['viajará','viajaría','viajara','viajaba'],a:'viajaría',exp:'Regular: viajar + ía = viajaría.'},
+ {q:'En tu lugar, yo ___ que no.',opts:['deciría','diré','diría','dijera'],a:'diría',exp:'Decir has the irregular stem dir-: diría.'},
+ {q:'Mis amigos y yo ___ más, pero tenemos que estudiar.',opts:['saldríamos','saliríamos','saldremos','saliéramos'],a:'saldríamos',exp:'Salir has the irregular stem saldr-. Mis amigos y yo = nosotros: saldríamos.'},
+ {q:'¿Tú ___ prestarme tu carro mañana?',opts:['poderías','podrás','pudiste','podrías'],a:'podrías',exp:'Poder has the irregular stem podr-: podrías. The conditional makes a polite request.'},
+ {q:'Sus padres ___ verla más seguido.',opts:['quererían','querrían','querrán','quisieron'],a:'querrían',exp:'Querer has the irregular stem querr- (two r): querrían.'}]},
+{part:'Gramática',cap:15,title:'Los usos del participio pasado',type:'typed',
  instr:'Complete each sentence with the correct form of the past participle of the verb in parentheses.',
- tip:'Form: -ar → -ado; -er, -ir → -ido. Irregular: abierto, cubierto, descubierto, dicho, escrito, hecho, muerto, puesto, resuelto, roto, visto, vuelto. Two uses: (1) With haber in the perfect tenses, the participle NEVER changes; it always ends in -o (ha reciclado, han escrito). (2) As an adjective, with estar or next to a noun, it agrees in gender and number with the noun (la puerta está abierta, los ríos contaminados).',
+ tip:'Form: -ar → -ado; -er, -ir → -ido. Two uses: (1) With haber in the perfect tenses, the participle NEVER changes; it always ends in -o (ha reciclado, han escrito). (2) As an adjective, with estar or next to a noun, it agrees in gender and number with the noun (la puerta está abierta, los ríos contaminados).',
  items:[
  {q:'Las ventanas del carro están ___ (abrir).',a:['abiertas'],exp:'With estar the participle is an adjective, so it agrees with las ventanas (feminine plural): abiertas. Abrir is irregular.'},
  {q:'Camila ya ha ___ (abrir) las ventanas.',a:['abierto'],exp:'With haber the participle never changes, even if the object is feminine plural: ha abierto.'},
@@ -148,9 +196,9 @@ const SECTIONS=[
  {q:'Hay dos llantas ___ (romper) en el garaje.',a:['rotas'],exp:'Next to a noun the participle is an adjective: llantas is feminine plural, so rotas. Romper is irregular.'},
  {q:'Los estudiantes han ___ (escribir) una carta sobre el reciclaje.',a:['escrito'],exp:'With haber the participle always ends in -o: han escrito. Escribir is irregular.'},
  {q:'En invierno, las montañas están ___ (cubrir) de nieve.',a:['cubiertas'],exp:'Adjective with estar: it agrees with las montañas (feminine plural): cubiertas. Cubrir is irregular.'}]},
-{cap:15,color:C15,title:'Gramática: Participios irregulares',type:'typed',
+{part:'Gramática',cap:15,title:'Participios irregulares',type:'typed',
  instr:'Complete each sentence with the past participle of the verb in parentheses. All of these verbs are irregular.',
- tip:'Memorize the twelve irregular participles. Two end in -cho: decir → dicho, hacer → hecho. Ten end in -to: abrir → abierto, cubrir → cubierto, descubrir → descubierto, escribir → escrito, morir → muerto, poner → puesto, resolver → resuelto, romper → roto, ver → visto, volver → vuelto. Verbs built on these follow the same pattern: devolver → devuelto, describir → descrito. Everything else is regular: -ado, -ido.',
+ tip:'Memorize the twelve irregular participles. Two end in -cho: decir → dicho, hacer → hecho. Ten end in -to: abrir → abierto, cubrir → cubierto, descubrir → descubierto, escribir → escrito, morir → muerto, poner → puesto, resolver → resuelto, romper → roto, ver → visto, volver → vuelto. Verbs built on these follow the same pattern: devolver → devuelto, describir → descrito.',
  items:[
  {q:'¿Ya has ___ (hacer) la tarea de español?',a:['hecho'],exp:'Hacer → hecho. It is one of the two that end in -cho.'},
  {q:'El gobierno no ha ___ (decir) nada sobre la contaminación.',a:['dicho'],exp:'Decir → dicho. It is one of the two that end in -cho.'},
@@ -160,110 +208,60 @@ const SECTIONS=[
  {q:'Los científicos han ___ (descubrir) una nueva especie de pájaro.',a:['descubierto'],exp:'Descubrir → descubierto, like cubrir → cubierto.'},
  {q:'Nunca he ___ (ver) una ballena.',a:['visto'],exp:'Ver → visto.'},
  {q:'La ciudad todavía no ha ___ (resolver) el problema de la basura.',a:['resuelto'],exp:'Resolver → resuelto.'}]},
-{cap:15,color:C15,title:'Gramática: Presente perfecto y pluscuamperfecto',type:'mc',
- instr:'Indicate the correct answer.',
- tip:'All three tenses use haber + past participle (-ado, -ido). Present perfect indicative: he, has, ha, hemos, han (what has happened). Present perfect subjunctive: haya, hayas, haya, hayamos, hayan (after emotion, doubt or opinion + que). Pluperfect: había, habías, había, habíamos, habían (what had already happened before another past action). Irregular participles: hecho, dicho, visto, escrito, puesto, vuelto, roto, abierto, resuelto.',
+{part:'Gramática',cap:15,title:'Los tiempos perfectos',type:'typed',
+ instr:'Complete each sentence with the present perfect indicative, the present perfect subjunctive or the pluperfect of the verb in parentheses.',
+ tip:'All three tenses use haber + past participle. Present perfect indicative: he, has, ha, hemos, han (what has happened). Present perfect subjunctive: haya, hayas, haya, hayamos, hayan (after emotion, doubt or opinion + que). Pluperfect: había, habías, había, habíamos, habían (what had already happened before another past action).',
  items:[
- {q:'Este semestre Camila ___ mucho sobre el medio ambiente.',opts:['ha aprendido','haya aprendido','había aprendido'],a:'ha aprendido',exp:'Este semestre is a period that is still going on, and there is no trigger for the subjunctive: present perfect indicative.'},
- {q:'Me alegro de que la ciudad ___ más árboles en el parque.',opts:['ha plantado','haya plantado','había plantado'],a:'haya plantado',exp:'Me alegro de que expresses emotion, so the verb after que is subjunctive: haya plantado.'},
- {q:'Cuando llegamos a la playa, los voluntarios ya ___ toda la basura.',opts:['han recogido','hayan recogido','habían recogido'],a:'habían recogido',exp:'Two past actions: they picked up the trash before we arrived. The earlier one is in the pluperfect: habían recogido.'},
- {q:'Es increíble que nadie ___ el problema del agua todavía.',opts:['ha resuelto','haya resuelto','había resuelto'],a:'haya resuelto',exp:'Es increíble que is an opinion or emotion, so use the subjunctive: haya resuelto. Resuelto is an irregular participle.'},
- {q:'¿Alguna vez ___ un oso en el bosque?',opts:['has visto','hayas visto','habías visto'],a:'has visto',exp:'¿Alguna vez...? asks about experience up to now: present perfect indicative. Visto is an irregular participle.'}]},
-{cap:16,color:C16,title:'Vocabulario: Las relaciones y las etapas de la vida',type:'bank',
- instr:'Complete the sentences by choosing the correct word from the list. Do not repeat or change any words. Not all words will be used.',tip:VT,
- bank:['adolescencia','boda','cita','enamoraron','nacimiento','pareja','soltero','vejez'],
- items:[
- {q:'El hermano de Camila no está casado ni tiene novia; es ___.',a:'soltero',exp:'Soltero = single, not married.'},
- {q:'Sus abuelos se ___ cuando eran estudiantes y todavía están juntos.',a:'enamoraron',exp:'Enamorarse = to fall in love. After se you need a verb: se enamoraron.'},
- {q:'La ___ de su prima fue en una iglesia, con doscientos invitados.',a:'boda',exp:'La boda is the wedding ceremony.'},
- {q:'Toda la familia celebró el ___ de su sobrina en el hospital.',a:'nacimiento',exp:'El nacimiento is the birth. El tells you the noun is masculine.'},
- {q:'La ___ es la etapa de la vida entre la niñez y la juventud.',a:'adolescencia',exp:'The stages of life in order: la infancia, la niñez, la adolescencia, la juventud, la madurez, la vejez.'},
- {q:'Camila tiene una ___ el sábado con un chico de su clase: van a ir al cine.',a:'cita',exp:'Una cita is a date.'}]},
-{cap:16,color:C16,title:'Gramática: Antecedentes indefinidos o inexistentes',type:'typed',
- instr:'Complete the sentences with the correct form of the present indicative or present subjunctive of the verb in parentheses.',
- tip:'Look at the person or thing before que. If it exists and the speaker knows it (tengo, conozco, hay): indicative. If it is unknown, wanted or does not exist (busco, necesito, quiero, no hay nadie, ¿hay alguien...?): subjunctive.',
- items:[
- {q:'Camila busca un apartamento que ___ (tener) dos baños.',a:['tenga'],exp:'She is looking for it and does not know if it exists: subjunctive. Tener: yo tengo → tenga.'},
- {q:'Conoce a un mecánico que ___ (arreglar) carros eléctricos.',a:['arregla'],exp:'She knows this mechanic, so he exists: indicative.'},
- {q:'No hay nadie en su clase que ___ (vivir) cerca del campus.',a:['viva'],exp:'No hay nadie: the person does not exist, so use the subjunctive: viva.'},
- {q:'¿Hay alguien aquí que ___ (poder) ayudarme con la mudanza?',a:['pueda'],exp:'She is asking whether such a person exists: subjunctive. Poder: pueda.'},
- {q:'Tiene una vecina que ___ (cocinar) muy bien.',a:['cocina'],exp:'She has this neighbor, so she exists: indicative.'}]},
-{cap:16,color:C16,title:'Gramática: Conjunciones de propósito y contingencia',type:'typed',
- instr:'Complete the sentences with the present subjunctive of the verb in parentheses.',
- tip:'These conjunctions are ALWAYS followed by the subjunctive: para que, a menos que, con tal (de) que, en caso de que, antes (de) que, sin que.',
- items:[
- {q:'Camila le manda su dirección a su mamá para que ___ (venir) a visitarla.',a:['venga'],exp:'Para que + subjunctive. Venir: yo vengo → venga.'},
- {q:'Va a llevar una chaqueta en caso de que ___ (hacer) frío.',a:['haga'],exp:'En caso de que + subjunctive. Hacer: yo hago → haga.'},
- {q:'No puede salir esta noche a menos que ___ (terminar) su informe.',a:['termine'],exp:'A menos que + subjunctive: termine.'},
- {q:'Le va a prestar el carro a su hermano con tal de que él ___ (manejar) con cuidado.',a:['maneje'],exp:'Con tal de que + subjunctive: maneje.'},
- {q:'Quiere llegar al apartamento antes de que sus compañeras ___ (salir).',a:['salgan'],exp:'Antes de que + subjunctive. Salir: yo salgo → salgan.'}]},
-{cap:17,color:C17,title:'Vocabulario: El trabajo y el dinero',type:'para',
- instr:'Complete the paragraph with the correct words from the list. Do not repeat or alter words from the list. Not all words will be used.',tip:VT,
- bank:['ahorrar','cajero automático','cuenta','efectivo','jefa','préstamo','presupuesto','renunciar'],
- text:'Camila trabaja los fines de semana en una tienda de ropa. Su {1} es muy simpática y le enseña cómo atender a los clientes. Con su primer cheque, Camila abrió una {2} en el banco porque quiere {3} dinero para un viaje. Cada mes hace un {4} para saber cuánto puede gastar. Casi nunca paga en {5}; prefiere usar su tarjeta. Si algún día necesita más dinero para comprar un carro, va a pedir un {6}.',
- items:[
- {a:'jefa',exp:'La jefa is the boss. Simpática tells you it is a feminine person.'},
- {a:'cuenta',exp:'Abrir una cuenta = to open an account at the bank.'},
- {a:'ahorrar',exp:'Ahorrar = to save money. After quiere you need an infinitive.'},
- {a:'presupuesto',exp:'Un presupuesto is a budget: a plan of how much you can spend.'},
- {a:'efectivo',exp:'Pagar en efectivo = to pay in cash.'},
- {a:'préstamo',exp:'Pedir un préstamo = to ask for a loan.'}]},
-{cap:17,color:C17,title:'Gramática: Conjunciones de tiempo',type:'mc',
- instr:'Complete each sentence by selecting the most appropriate answer.',
- tip:'After cuando, en cuanto, tan pronto como, hasta que and después de que: if the action has not happened yet (future): subjunctive. If it is a habit or already happened (past): indicative. Antes de and después de without que, with no change of subject: infinitive.',
- items:[
- {q:'Camila va a llamar a su mamá cuando ___ del trabajo.',opts:['sale','salga','salir'],a:'salga',exp:'Va a llamar: the action is in the future and has not happened yet, so cuando + subjunctive: salga.'},
- {q:'Todos los días, en cuanto ___ a casa, se quita los zapatos.',opts:['llega','llegue','llegar'],a:'llega',exp:'Todos los días shows a habit, so use the indicative: llega.'},
- {q:'No va a comprar el carro hasta que ___ suficiente dinero.',opts:['ahorra','ahorre','ahorrar'],a:'ahorre',exp:'The action is pending in the future: hasta que + subjunctive: ahorre.'},
- {q:'Después de ___, quiere buscar un trabajo de tiempo completo.',opts:['se gradúe','se gradúa','graduarse'],a:'graduarse',exp:'Después de without que and with the same subject takes the infinitive: graduarse.'},
- {q:'Ayer, tan pronto como ___ el cheque, lo depositó en el banco.',opts:['recibió','reciba','recibir'],a:'recibió',exp:'Ayer: the action already happened, so use the indicative (preterite): recibió.'}]},
-{cap:17,color:C17,title:'Gramática: El futuro',type:'typed',
- instr:'Complete the sentences with the simple future tense of the verb in parentheses.',
- tip:'Future = the whole infinitive + é, ás, á, emos, án (hablaré, comerás, vivirá). Irregular stems, same endings: tendr-, podr-, pondr-, saldr-, vendr-, har-, dir-, sabr-, querr-, habr-. All forms have an accent mark except nosotros.',
- items:[
- {q:'El año que viene, Camila ___ (vivir) con dos amigas.',a:['vivirá'],exp:'Regular: vivir + á = vivirá, with an accent mark.'},
- {q:'Yo ___ (salir) de la universidad sin deudas.',a:['saldré'],exp:'Salir has the irregular stem saldr-: saldré.'},
- {q:'Nosotros ___ (decir) la verdad en la entrevista.',a:['diremos'],exp:'Decir has the irregular stem dir-: diremos. The nosotros form has no accent mark.'},
- {q:'¿Tú ___ (querer) trabajar en otra ciudad?',a:['querrás'],exp:'Querer has the irregular stem querr- (two r): querrás.'},
- {q:'Sus padres le ___ (poner) dinero en la cuenta.',a:['pondrán'],exp:'Poner has the irregular stem pondr-: pondrán.'},
- {q:'Mañana ___ (haber) una feria de trabajo en el campus.',a:['habrá'],exp:'The future of hay is habrá (there will be). It is always singular.'}]},
-{cap:18,color:C18,title:'Vocabulario: Las noticias y el gobierno',type:'bank',
- instr:'Complete each sentence with a word from the list. Do not repeat or alter words from the list. Not all words will be used.',tip:VT,
- bank:['desastre','ejército','enteró','ley','paz','reina','testigos','votar'],
- items:[
- {q:'Después de muchos años de guerra, los dos países firmaron la ___.',a:'paz',exp:'La paz (peace) is the opposite of la guerra (war). Firmar la paz = to sign a peace agreement.'},
- {q:'Los ___ del accidente le contaron a la policía lo que vieron.',a:'testigos',exp:'Los testigos are the witnesses, the people who saw what happened.'},
- {q:'El huracán fue un ___ natural terrible para la costa.',a:'desastre',exp:'Un desastre natural is a natural disaster.'},
- {q:'En este país, los ciudadanos pueden ___ a los dieciocho años.',a:'votar',exp:'Votar = to vote. After pueden you need an infinitive.'},
- {q:'Todos los ciudadanos tienen el deber de obedecer la ___.',a:'ley',exp:'Obedecer la ley = to obey the law.'},
- {q:'Camila se ___ de la noticia por las redes sociales.',a:'enteró',exp:'Enterarse de = to find out about something: se enteró de la noticia.'}]},
-{cap:18,color:C18,title:'Gramática: El imperfecto de subjuntivo',type:'mc',
- instr:'Indicate the correct verb to complete the sentence.',
+ {q:'Este semestre Camila ___ (aprender) mucho sobre el medio ambiente.',a:['ha aprendido'],exp:'Este semestre is a period that is still going on, and there is no trigger for the subjunctive: present perfect indicative.'},
+ {q:'Me alegro de que la ciudad ___ (plantar) más árboles en el parque.',a:['haya plantado'],exp:'Me alegro de que expresses emotion, so the verb after que is subjunctive: haya plantado.'},
+ {q:'Cuando llegamos a la playa, los voluntarios ya ___ (recoger) toda la basura.',a:['habían recogido'],exp:'Two past actions: they picked up the trash before we arrived. The earlier one is in the pluperfect.'},
+ {q:'Es increíble que nadie ___ (resolver) el problema del agua todavía.',a:['haya resuelto'],exp:'Es increíble que is an opinion or emotion, so use the subjunctive: haya resuelto. Resuelto is irregular.'},
+ {q:'¿Alguna vez ___ (tú: ver) un oso en el bosque?',a:['has visto'],exp:'¿Alguna vez...? asks about experience up to now: present perfect indicative. Visto is irregular.'}]},
+{part:'Gramática',cap:18,title:'El imperfecto de subjuntivo',type:'typed',
+ instr:'Complete each sentence with the past subjunctive of the verb in parentheses.',
  tip:'The past subjunctive needs the ellos form of the preterite: take off -ron and add -ra, -ras, -ra, -ramos, -ran (hablaron → hablara; tuvieron → tuviera; fueron → fuera; leyeron → leyera). The nosotros form has an accent mark: habláramos. Use it when the main verb is in the past (quería que, pidió que, era importante que, dudaba que) or after para que in the past.',
  items:[
- {q:'Los padres de Camila querían que ella ___ medicina.',opts:['estudiaba','estudiara','estudie'],a:'estudiara',exp:'Querían que: the main verb is in the past and expresses a wish, so use the past subjunctive: estudiara.'},
- {q:'El profesor nos pidió que ___ las noticias todos los días.',opts:['leíamos','leamos','leyéramos'],a:'leyéramos',exp:'Pidió que is in the past: past subjunctive. Leer: leyeron → leyéramos.'},
- {q:'Era importante que los ciudadanos ___ sus derechos.',opts:['conocieran','conocían','conozcan'],a:'conocieran',exp:'Era importante que is in the past: past subjunctive. Conocieron → conocieran.'},
- {q:'Camila dudaba que el gobierno ___ resolver el problema.',opts:['podía','pudiera','pueda'],a:'pudiera',exp:'Dudaba que is in the past and expresses doubt: past subjunctive. Pudieron → pudiera.'},
- {q:'La reportera habló despacio para que todos la ___.',opts:['entendían','entiendan','entendieran'],a:'entendieran',exp:'Para que always takes the subjunctive. The main verb habló is in the past, so: entendieran.'}]},
-{cap:18,color:C18,title:'Gramática: El condicional',type:'typed',
- instr:'Complete the sentences with the appropriate form of the conditional of the verb in parentheses.',
- tip:'Conditional = the whole infinitive + ía, ías, ía, íamos, ían (hablaría, comerías, viviríamos). It uses the same irregular stems as the future: tendr-, podr-, pondr-, saldr-, vendr-, har-, dir-, sabr-, querr-, habr-. Every form has an accent mark on the í.',
- items:[
- {q:'Con más tiempo libre, Camila ___ (viajar) por Sudamérica.',a:['viajaría'],exp:'Regular: viajar + ía = viajaría.'},
- {q:'En tu lugar, yo ___ (decir) que no.',a:['diría'],exp:'Decir has the irregular stem dir-: diría.'},
- {q:'Mis amigos y yo ___ (salir) más, pero tenemos que estudiar.',a:['saldríamos'],exp:'Salir has the irregular stem saldr-. Mis amigos y yo = nosotros: saldríamos.'},
- {q:'¿Tú ___ (poder) prestarme tu carro mañana?',a:['podrías'],exp:'Poder has the irregular stem podr-: podrías. The conditional makes a polite request.'},
- {q:'Sus padres ___ (querer) verla más seguido.',a:['querrían'],exp:'Querer has the irregular stem querr- (two r): querrían.'}]},
-{cap:18,color:C18,title:'Gramática: Cláusulas con si',type:'mc',
- instr:'Complete each sentence by selecting the most appropriate answer.',
+ {q:'Los padres de Camila querían que ella ___ (estudiar) medicina.',a:['estudiara','estudiase'],exp:'Querían que: the main verb is in the past and expresses a wish. Estudiaron → estudiara.'},
+ {q:'El profesor nos pidió que ___ (leer) las noticias todos los días.',a:['leyéramos','leyésemos'],exp:'Pidió que is in the past. Leer: leyeron → leyéramos, with an accent mark.'},
+ {q:'Era importante que los ciudadanos ___ (conocer) sus derechos.',a:['conocieran','conociesen'],exp:'Era importante que is in the past. Conocieron → conocieran.'},
+ {q:'Camila dudaba que el gobierno ___ (poder) resolver el problema.',a:['pudiera','pudiese'],exp:'Dudaba que is in the past and expresses doubt. Pudieron → pudiera.'},
+ {q:'La reportera habló despacio para que todos la ___ (entender).',a:['entendieran','entendiesen'],exp:'Para que always takes the subjunctive. The main verb habló is in the past, so: entendieran.'}]},
+{part:'Gramática',cap:18,title:'Cláusulas con si',type:'typed',
+ instr:'Complete each sentence with the correct form of the verb in parentheses.',
  tip:'Contrary to fact or unlikely: si + past subjunctive, + conditional (Si tuviera dinero, viajaría). Possible or real: si + present indicative, + present or future (Si tengo tiempo, voy). Never use the conditional or the present subjunctive right after si. Ojalá (que) + past subjunctive expresses a wish that is unlikely.',
  items:[
- {q:'Si Camila ___ rica, compraría una casa para sus padres.',opts:['era','fuera','sería'],a:'fuera',exp:'Compraría is conditional, so the si clause needs the past subjunctive: si fuera.'},
- {q:'Si yo supiera cocinar, ___ a mis amigos a cenar.',opts:['invitara','invitaría','invito'],a:'invitaría',exp:'Si + past subjunctive (supiera) goes with the conditional in the other clause: invitaría.'},
- {q:'Si mañana ___ buen tiempo, iremos al lago.',opts:['hace','hiciera','haría'],a:'hace',exp:'Iremos is future, so this is a real possibility: si + present indicative: hace.'},
- {q:'Nosotros votaríamos por ella si se ___ como candidata.',opts:['presenta','presentaría','presentara'],a:'presentara',exp:'Votaríamos is conditional, so the si clause needs the past subjunctive: presentara. Never si + conditional.'},
- {q:'¡Ojalá que ___ más trabajos para los jóvenes!',opts:['hay','habría','hubiera'],a:'hubiera',exp:'Ojalá que + past subjunctive for a wish that is not true now. Hubiera is the past subjunctive of haber (hay).'}]}
+ {q:'Si Camila ___ (ser) rica, compraría una casa para sus padres.',a:['fuera','fuese'],exp:'Compraría is conditional, so the si clause needs the past subjunctive: si fuera.'},
+ {q:'Si yo supiera cocinar, ___ (invitar) a mis amigos a cenar.',a:['invitaría'],exp:'Si + past subjunctive (supiera) goes with the conditional in the other clause: invitaría.'},
+ {q:'Si mañana ___ (hacer) buen tiempo, iremos al lago.',a:['hace'],exp:'Iremos is future, so this is a real possibility: si + present indicative: hace.'},
+ {q:'Nosotros votaríamos por ella si se ___ (presentar) como candidata.',a:['presentara','presentase'],exp:'Votaríamos is conditional, so the si clause needs the past subjunctive: presentara. Never si + conditional.'},
+ {q:'¡Ojalá que ___ (haber) más trabajos para los jóvenes!',a:['hubiera','hubiese'],exp:'Ojalá que + past subjunctive for a wish that is not true now. Hubiera is the past subjunctive of haber (hay).'}]},
+{part:'Gramática',cap:17,title:'Conjunciones de tiempo',type:'typed',
+ instr:'Complete each sentence with the correct form of the verb in parentheses: indicative, subjunctive or infinitive.',
+ tip:'After cuando, en cuanto, tan pronto como, hasta que and después de que: if the action has not happened yet (future): subjunctive. If it is a habit or already happened (past): indicative. Antes de and después de without que, with no change of subject: infinitive.',
+ items:[
+ {q:'Camila va a llamar a su mamá cuando ___ (salir) del trabajo.',a:['salga'],exp:'Va a llamar: the action is in the future and has not happened yet, so cuando + subjunctive: salga.'},
+ {q:'Todos los días, en cuanto ___ (llegar) a casa, se quita los zapatos.',a:['llega'],exp:'Todos los días shows a habit, so use the indicative: llega.'},
+ {q:'No va a comprar el carro hasta que ___ (ahorrar) suficiente dinero.',a:['ahorre'],exp:'The action is pending in the future: hasta que + subjunctive: ahorre.'},
+ {q:'Después de ___ (graduarse), quiere buscar un trabajo de tiempo completo.',a:['graduarse'],exp:'Después de without que and with the same subject takes the infinitive: graduarse.'},
+ {q:'Ayer, tan pronto como ___ (recibir) el cheque, lo depositó en el banco.',a:['recibió'],exp:'Ayer: the action already happened, so use the indicative (preterite): recibió.'}]},
+{part:'Gramática',cap:16,title:'Antecedentes indefinidos o inexistentes',type:'mc',
+ instr:'Indicate the correct answer.',
+ tip:'Look at the person or thing before que. If it exists and the speaker knows it (tengo, conozco, hay): indicative. If it is unknown, wanted or does not exist (busco, necesito, quiero, no hay nadie, ¿hay alguien...?): subjunctive.',
+ items:[
+ {q:'Camila busca un apartamento que ___ dos baños.',opts:['tiene','tenga','tener'],a:'tenga',exp:'She is looking for it and does not know if it exists: subjunctive.'},
+ {q:'Conoce a un mecánico que ___ carros eléctricos.',opts:['arregle','arreglar','arregla'],a:'arregla',exp:'She knows this mechanic, so he exists: indicative.'},
+ {q:'No hay nadie en su clase que ___ cerca del campus.',opts:['viva','vive','vivir'],a:'viva',exp:'No hay nadie: the person does not exist, so use the subjunctive.'},
+ {q:'¿Hay alguien aquí que ___ ayudarme con la mudanza?',opts:['puede','poder','pueda'],a:'pueda',exp:'She is asking whether such a person exists: subjunctive.'},
+ {q:'Tiene una vecina que ___ muy bien.',opts:['cocine','cocina','cocinar'],a:'cocina',exp:'She has this neighbor, so she exists: indicative.'}]},
+{part:'Gramática',cap:16,title:'Conjunciones de propósito y contingencia',type:'mc',
+ instr:'Indicate the correct answer.',
+ tip:'These conjunctions are ALWAYS followed by the subjunctive: para que, a menos que, con tal (de) que, en caso de que, antes (de) que, sin que.',
+ items:[
+ {q:'Camila le manda su dirección a su mamá para que ___ a visitarla.',opts:['viene','venga','venir'],a:'venga',exp:'Para que + subjunctive. Venir: yo vengo → venga.'},
+ {q:'Va a llevar una chaqueta en caso de que ___ frío.',opts:['haga','hace','hacer'],a:'haga',exp:'En caso de que + subjunctive. Hacer: yo hago → haga.'},
+ {q:'No puede salir esta noche a menos que ___ su informe.',opts:['termina','terminar','termine'],a:'termine',exp:'A menos que + subjunctive: termine.'},
+ {q:'Le va a prestar el carro a su hermano con tal de que él ___ con cuidado.',opts:['maneja','maneje','manejar'],a:'maneje',exp:'Con tal de que + subjunctive: maneje.'},
+ {q:'Quiere llegar al apartamento antes de que sus compañeras ___.',opts:['salgan','salen','salir'],a:'salgan',exp:'Antes de que + subjunctive. Salir: yo salgo → salgan.'}]}
 ];
 const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI'];
 (function(){
@@ -278,14 +276,15 @@ const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII',
 
   function build(){
     var form=$("exam"), idx=$("index");
-    [[12,"Capítulo 12"],[13,"Capítulo 13"],[14,"Capítulo 14"],[15,"Capítulo 15"],[16,"Capítulo 16"],[17,"Capítulo 17"],[18,"Capítulo 18"]].forEach(function(c){
-      var secs=SECTIONS.map(function(s,i){return {s:s,i:i};}).filter(function(o){return o.s.cap===c[0];});
+    var parts=[];SECTIONS.forEach(function(x){if(parts.indexOf(x.part)<0)parts.push(x.part);});
+    parts.forEach(function(part){
+      var secs=SECTIONS.map(function(s,i){return {s:s,i:i};}).filter(function(o){return o.s.part===part;});
       if(!secs.length)return;
-      idx.appendChild(el("a",{href:"#sec"+(secs[0].i+1)},[el("span",{"class":"d",text:c[1]}),el("span",{"class":"s",text:secs.length+" secciones · "+secs.reduce(function(n,o){return n+o.s.items.length;},0)+" preguntas"})]));
+      idx.appendChild(el("a",{href:"#sec"+(secs[0].i+1)},[el("span",{"class":"d",text:part}),el("span",{"class":"s",text:secs.length+" secciones · "+secs.reduce(function(n,o){return n+o.s.items.length;},0)+" preguntas"})]));
     });
     SECTIONS.forEach(function(s,si){
       var sid="sec"+(si+1), sec=el("section",{"class":"step",id:sid});
-      sec.appendChild(el("p",{"class":"tag",text:"Sección "+ROM[si]+" · Capítulo "+s.cap+" · "+s.items.length+" preguntas"}));
+      sec.appendChild(el("p",{"class":"tag",text:s.part+" · Capítulo "+s.cap+" · "+s.items.length+" preguntas"}));
       sec.appendChild(el("h3",{text:s.title}));
       sec.appendChild(el("p",{"class":"how",text:s.instr}));
       if(s.tip)sec.appendChild(el("div",{"class":"box-blue"},[el("strong",{text:"Remember: "}),s.tip]));
@@ -350,7 +349,7 @@ const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII',
   function trySubmit(){
     var m=missing();
     if(m.length){
-      var first=m[0];$("msg").textContent="You still have "+m.length+" unanswered "+(m.length===1?"question":"questions")+". The first one is in Sección "+ROM[first.si]+", number "+first.n+".";
+      var first=m[0];$("msg").textContent="You still have "+m.length+" unanswered "+(m.length===1?"question":"questions")+". The first one is in “"+SECTIONS[first.si].title+"”, number "+first.n+".";
       if(!window.confirm("Le faltan "+m.length+" respuestas. ¿Entregar de todos modos? Después de entregar no podrá cambiar sus respuestas.")){var t=$("sec"+(first.si+1));if(t&&t.scrollIntoView)t.scrollIntoView();return;}
     }
     grade();save();
@@ -369,7 +368,7 @@ const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII',
         fb.appendChild(el("strong",{text:(s.type==="para"?"("+n+") ":"")+tag+(good?"":" Respuesta correcta: "+answers[0])}));
         fb.appendChild(el("span",{lang:"en",text:it.exp}));
       });
-      got+=ok;rows.push([ROM[si]+". "+s.title,"Cap. "+s.cap,ok+" / "+s.items.length,ok/s.items.length<0.7]);
+      got+=ok;rows.push([s.part+": "+s.title,"Cap. "+s.cap,ok+" / "+s.items.length,ok/s.items.length<0.7]);
     });
     submitted=true;
     controls().forEach(function(c){c.disabled=true;});
@@ -394,7 +393,7 @@ const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII',
     if(name)lines.push("Nombre: "+name);
     lines.push("Fecha de descarga: "+new Date().toLocaleString());
     if(submitted)lines.push($("msg").textContent.split(".")[0]+".");
-    SECTIONS.forEach(function(s,si){lines.push("");lines.push("== "+ROM[si]+". "+s.title+" ==");s.items.forEach(function(it,ii){lines.push("  "+(ii+1)+": "+(getValue(s,"sec"+(si+1),ii+1)||"—"));});});
+    SECTIONS.forEach(function(s,si){lines.push("");lines.push("== "+s.part+": "+s.title+" ==");s.items.forEach(function(it,ii){lines.push("  "+(ii+1)+": "+(getValue(s,"sec"+(si+1),ii+1)||"—"));});});
     var blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}),a=document.createElement("a");
     a.href=URL.createObjectURL(blob);a.download=(name?name.replace(/[^\w\-]+/g,"_")+"-":"")+document.body.dataset.page+".txt";
     document.body.appendChild(a);a.click();document.body.removeChild(a);say("Archivo descargado.");
